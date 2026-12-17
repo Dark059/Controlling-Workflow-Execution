@@ -28,4 +28,5 @@ jobs:
       - name: Output contents
         run: echo "Deploying the website..."
       - name: Set result output
-        run: echo "::set-output name=step-result::success"
+        id: set-result
+        run: echo "step-result=success" >> "$GITHUB_OUTPUT"
