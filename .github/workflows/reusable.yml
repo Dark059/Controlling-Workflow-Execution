@@ -7,8 +7,16 @@ on:
         required: false
         default: dist
         type: string
+    outputs:
+      result:
+        description: The result of the deploy step
+        value: ${{ jobs.deploy.outputs.outcome }}
+    # secrets:
+    #   required: false
 jobs:
   deploy:
+    outputs:
+      outcome: ${{ steps.set-result.outputs.step-result }}
     runs-on: ubuntu-latest
     steps:
       - name: get Code
@@ -19,3 +27,5 @@ jobs:
         run: ls
       - name: Output contents
         run: echo "Deploying the website..."
+      - name: Set result output
+        run: echo "::set-output name=step-result::success"
